@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794849160555,
+      "tag": "0000_heavy_vivisector",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794857176850,
+      "tag": "0001_archive-i-love-durban",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795082738019,
+      "tag": "0002_restore-i-love-durban-mockups",
+      "breakpoints": true
+    }
+  ]
+}

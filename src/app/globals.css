@@ -1,0 +1,247 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@theme {
+  /* Concrete / ink / red, from the Superdesign "Just Friends" reference. */
+  --color-ink: #0a0a0a;
+  --color-paper: #f2f2f2;
+  --color-mute: #636363;
+  --color-signal: #dc2626;
+  --color-line: #d4d4d4;
+
+  /* Matched to the logo (just friends clothing.pdf). The "just friends" letters are
+     custom outlines, closest free match is Fraunces; the "clothing & more" tagline is
+     Acumin (Adobe), closest free match is Archivo. Prices use Archivo with tabular figures. */
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-mono: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  /* True monospace, used only for prices in the Essentials row. System fonts, so nothing extra to load. */
+  --font-code: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, Menlo, monospace;
+
+  /* Type scale: 12 / 14 / 16 / 20 / 28 / 40 / 64 */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+  --text-2xl: 28px;
+  --text-3xl: 40px;
+  --text-4xl: 64px;
+
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  .on-ink :focus-visible,
+  .on-ink:focus-visible {
+    outline-color: var(--color-paper);
+  }
+  a,
+  button,
+  select,
+  input,
+  label {
+    touch-action: manipulation;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Headings echo the logo: heavy high-contrast serif, set lowercase. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+    text-transform: lowercase;
+    line-height: 0.95;
+    letter-spacing: 0.005em;
+  }
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+  .label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+  /* Film grain over the whole page. Data URI is allowed by the CSP (img-src data:). */
+  .grain {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .strike-hover {
+    text-decoration-thickness: 2px;
+  }
+  .strike-hover:hover {
+    text-decoration-line: line-through;
+  }
+  /* Editorial images: greyscale at rest, colour on hover. Not used on product cards. */
+  .mono-reveal {
+    filter: grayscale(100%);
+    transition: filter 700ms cubic-bezier(0.4, 0, 0.2, 1), transform 700ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .group:hover .mono-reveal,
+  .mono-reveal:hover {
+    filter: grayscale(0%);
+    transform: scale(1.04);
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .vertical-text {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+  .container-page {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 24px;
+    }
+  }
+  /* Buttons: 44px minimum touch target. Signal red always carries white text (about 4.8:1). */
+  .btn-primary,
+  .btn-secondary,
+  .btn-ink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 24px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: background-color 120ms, color 120ms;
+  }
+  .btn-primary {
+    background: var(--color-signal);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-ink {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-ink:hover {
+    background: var(--color-signal);
+    color: #fff;
+  }
+  .btn-secondary {
+    border: 1px solid var(--color-ink);
+    background: transparent;
+    color: var(--color-ink);
+  }
+  .btn-secondary:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-primary:disabled,
+  .btn-ink:disabled,
+  .btn-secondary:disabled {
+    background: var(--color-line);
+    color: var(--color-mute);
+    border-color: transparent;
+    cursor: not-allowed;
+  }
+  .field {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 12px;
+    border: 1px solid var(--color-ink);
+    background: #fff;
+    font-size: 16px;
+  }
+  .field[aria-invalid="true"] {
+    border-width: 2px;
+  }
+  .prose-page h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-variation-settings: "opsz" 144;
+    text-transform: lowercase;
+    font-size: 24px;
+    margin-top: 40px;
+    margin-bottom: 8px;
+  }
+  .prose-page p,
+  .prose-page ul {
+    margin-bottom: 16px;
+    max-width: 68ch;
+  }
+  .prose-page ul {
+    list-style: disc;
+    padding-left: 20px;
+  }
+  .prose-page a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* ---- Homepage hero motion (see the hero in app/page.tsx). ---- */
+@keyframes jf-intro {
+  from { opacity: 0; transform: scale(1.06); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes jf-breathe {
+  from { transform: scale(1); }
+  to { transform: scale(1.035); }
+}
+@keyframes jf-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-intro { animation: jf-intro 1.4s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+.hero-breathe { animation: jf-breathe 12s ease-in-out 1.4s infinite alternate; }
+.hero-fade { animation: jf-fade-up 800ms cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+/* Reduced motion: no loops (the global rule would otherwise make them flicker). */
+@media (prefers-reduced-motion: reduce) {
+  .hero-breathe {
+    animation: none !important;
+  }
+}
