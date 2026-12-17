@@ -59,23 +59,29 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero: the Just Friends banner only. It carries its own lettering and has a light background, so it sits under the
-          header with no overlay text and its edges fade into the page. Its width is capped so the banner plus the
-          button row fit on the first screen (100svh minus header space and ~7rem for the buttons). Motion: the banner
-          eases in, then zooms very slowly; the buttons fade up after it. All defined in globals.css. */}
-      <section aria-labelledby="hero-title" className="overflow-hidden">
+      {/* Hero: the Just Friends banner only (it carries its own lettering, so no overlay text).
+          Desktop: fills the whole first screen, edge to edge. The negative top margin cancels <main>'s header padding
+          (md:pt-40 in layout.tsx) so it runs up behind the fixed header; its background is light, so the blended logo
+          and nav read dark on it. object-contain shows the whole banner as large as the screen allows (screens are
+          close to its 16:9, so the leftover strips are thin and fade into the page); cover would cut the lettering.
+          Phones: full width at its own shape under the header, since cover on a tall screen would cut the lettering.
+          The buttons sit just below. Motion (globals.css): eases in, then zooms very slowly; buttons fade up after. */}
+      <section aria-labelledby="hero-title" className="overflow-hidden md:-mt-40">
         <h1 id="hero-title" className="sr-only">
           Just Friends: clothing and more
         </h1>
-        <div className="hero-intro mx-auto" style={{ width: "min(100%, calc((100svh - 17rem) * 1672 / 941))", minWidth: "min(100%, 36rem)" }}>
-          <Image
-            src={heroImage}
-            alt="Just Friends, clothing and more: the crew framed inside the just friends lettering outside the 292 store"
-            priority
-            placeholder="blur"
-            sizes="100vw"
-            className="hero-breathe h-auto w-full [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,transparent,black_6%,black_94%,transparent),linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]"
-          />
+        {/* .hero-frame (globals.css) adds top padding from md up so the banner's ® mark clears the nav on wide screens. */}
+        <div className="hero-frame relative overflow-hidden md:h-[100svh] md:min-h-[560px]">
+          <div className="hero-intro h-full">
+            <Image
+              src={heroImage}
+              alt="Just Friends, clothing and more: the crew framed inside the just friends lettering outside the 292 store"
+              priority
+              placeholder="blur"
+              sizes="100vw"
+              className="hero-breathe h-auto w-full [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,transparent,black_6%,black_92%,transparent),linear-gradient(to_right,transparent,black_3%,black_97%,transparent)] md:h-full md:object-contain"
+            />
+          </div>
         </div>
         <div className="hero-fade flex flex-wrap justify-center gap-3 px-4 pb-12 pt-6 md:pb-16" style={{ animationDelay: "700ms" }}>
           <Link href="/products" className="btn-ink">

@@ -230,7 +230,7 @@
 }
 @keyframes jf-breathe {
   from { transform: scale(1); }
-  to { transform: scale(1.035); }
+  to { transform: scale(1.02); }
 }
 @keyframes jf-fade-up {
   from { opacity: 0; transform: translateY(16px); }
@@ -239,6 +239,9 @@
 .hero-intro { animation: jf-intro 1.4s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
 .hero-breathe { animation: jf-breathe 12s ease-in-out 1.4s infinite alternate; }
 .hero-fade { animation: jf-fade-up 800ms cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+@media (min-width: 768px) {
+  .hero-frame { padding-top: 4rem; }
+}
 /* Reduced motion: no loops (the global rule would otherwise make them flicker). */
 @media (prefers-reduced-motion: reduce) {
   .hero-breathe {
