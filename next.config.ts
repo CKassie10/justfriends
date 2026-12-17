@@ -20,6 +20,11 @@ const csp = [
 
 const nextConfig: NextConfig = {
   serverExternalPackages: ["@electric-sql/pglite", "pg"],
+  // The embedded database (used on Vercel until DATABASE_URL is set, see src/db/index.ts) reads its migrations and
+  // its engine files at runtime, which the bundler can't see, so ship them with every server function.
+  outputFileTracingIncludes: {
+    "/**": ["./drizzle/**/*", "./node_modules/@electric-sql/pglite/dist/**/*"],
+  },
   poweredByHeader: false,
   async headers() {
     return [

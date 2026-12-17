@@ -23,7 +23,11 @@ async function connect(): Promise<Db> {
   const { PGlite } = await import("@electric-sql/pglite");
   const { drizzle } = await import("drizzle-orm/pglite");
   const { migrate } = await import("drizzle-orm/pglite/migrator");
-  const dir = process.env.PGLITE_DIR ?? path.join(process.cwd(), ".data", "pglite");
+  // On Vercel only /tmp is writable, so the embedded database lives there. TEMPORARY DEMO SETUP: /tmp is wiped
+  // whenever Vercel starts a fresh instance, so orders and stock changes are lost and the catalogue is re-seeded.
+  // Set DATABASE_URL (a real Postgres) before taking real orders.
+  const dir =
+    process.env.PGLITE_DIR ?? (process.env.VERCEL ? path.join("/tmp", "pglite") : path.join(process.cwd(), ".data", "pglite"));
   mkdirSync(dir, { recursive: true });
   const client = new PGlite(dir);
   const pgliteDb = drizzle(client, { schema });
